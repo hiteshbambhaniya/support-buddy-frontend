@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+
+    /* Semantic tokens for ticketing system */
+    --priority-high: 0 84.2% 60.2%;
+    --priority-medium: 38 92% 50%;
+    --priority-low: 142 76% 36%;
+    --channel-email: 217 91% 60%;
+    --channel-portal: 142 76% 36%;
+    --status-open: 217 91% 60%;
+    --status-in-progress: 38 92% 50%;
+    --status-resolved: 142 76% 36%;
+    --status-closed: 215 16% 47%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* ── AI feature highlight animations ───────────────────────── */
+@keyframes ai-gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes ai-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes ai-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.35), 0 0 14px 0 rgba(139, 92, 246, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12), 0 0 26px 4px rgba(217, 70, 239, 0.4);
+  }
+}
+
+@keyframes ai-dot-bounce {
+  0%, 100% { opacity: 0.25; transform: translateY(0) scale(0.85); }
+  50% { opacity: 1; transform: translateY(-3px) scale(1); }
+}
+
+@keyframes ai-border-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Special "Generate with AI" button */
+.ai-generate-btn {
+  position: relative;
+  background-image: linear-gradient(110deg, #6366f1, #8b5cf6, #d946ef, #8b5cf6, #6366f1);
+  background-size: 200% 100%;
+  color: #fff;
+  border: none;
+  animation: ai-gradient-shift 5s ease infinite, ai-glow-pulse 3s ease-in-out infinite;
+  transition: transform 0.15s ease;
+}
+.ai-generate-btn:hover:not(:disabled) {
+  animation: ai-gradient-shift 2s ease infinite, ai-glow-pulse 1.8s ease-in-out infinite;
+  transform: translateY(-1px);
+}
+.ai-generate-btn:disabled {
+  opacity: 0.85;
+  cursor: not-allowed;
+}
+
+/* Shimmer overlay shown while the AI is drafting */
+.ai-shimmer-overlay {
+  background-image: linear-gradient(
+    100deg,
+    transparent 10%,
+    rgba(99, 102, 241, 0.12) 30%,
+    rgba(217, 70, 239, 0.22) 50%,
+    rgba(99, 102, 241, 0.12) 70%,
+    transparent 90%
+  );
+  background-size: 200% 100%;
+  animation: ai-shimmer 1.8s linear infinite;
+}
+
+/* Animated gradient ring around the composer while generating */
+.ai-active-ring {
+  position: relative;
+}
+.ai-active-ring::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(110deg, #6366f1, #8b5cf6, #d946ef, #8b5cf6, #6366f1);
+  background-size: 200% 100%;
+  animation: ai-gradient-shift 2.5s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.ai-dot {
+  animation: ai-dot-bounce 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-generate-btn,
+  .ai-shimmer-overlay,
+  .ai-active-ring::before,
+  .ai-dot {
+    animation: none !important;
+  }
+}
